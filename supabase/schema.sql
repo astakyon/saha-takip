@@ -1360,7 +1360,8 @@ begin
          string_agg(distinct format('public.hassas_acik(t.owner, %L)', g ->> 'grup'), ' or ')
     into secim, herhangi from jsonb_array_elements(h) g, jsonb_array_elements_text(g -> 'kol') k;
   kosul := format('public.yetki(t.owner, %L, %L) and public.dis_uygun(t.owner, %L, t.id) and (%s)', p_tablo, 'oku', p_tablo, herhangi);
-  if exists (select 1 from information_schema.columns c where c.table_schema = 'public' and c.table_name = p_tablo and c.column_name = 'sorumlu') then
+  -- Kapsam (sorumlu / ekip) yalnız iki sütunu da olan tablolarda; ör. bayiler'de sorumlu var, ekip_id yok ve RLS'i kapsamda kullanmaz
+  if (select count(distinct c.column_name) from information_schema.columns c where c.table_schema = 'public' and c.table_name = p_tablo and c.column_name in ('sorumlu', 'ekip_id')) = 2 then
     kosul := kosul || ' and public.kapsamda(t.owner, t.sorumlu, t.ekip_id)'; end if;
   if p_sonra is not null and exists (select 1 from information_schema.columns c where c.table_schema = 'public' and c.table_name = p_tablo and c.column_name = 'updated_at') then
     kosul := kosul || format(' and t.updated_at > %L', p_sonra); end if;

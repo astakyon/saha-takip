@@ -16,8 +16,9 @@ const yerelGun = d => { const x = new Date(d); return `${x.getFullYear()}-${x.ge
 
 export async function yedekAl() {
   const veri = { version: 2, tarih: new Date().toISOString(), uygulama: 'Saha Takip', ...Object.fromEntries(Object.keys(TABLES).map(t => [t, S[t]])) };
-  const ad = `saha-yedek-${today()}.json`, yol = `${KLASOR()}/${ad}`;
-  const { error } = await app.db.c.storage.from('fotograflar').upload(yol, new Blob([JSON.stringify(veri)], { type: 'application/json' }), { contentType: 'application/json', upsert: true });
+  // Dosya adında saat de var: aynı gün ikinci yedek ayrı dosya olur (depolama kuralı üzerine yazmaya izin vermez, vermesi de gerekmez)
+  const s = new Date(), ad = `saha-yedek-${today()}-${String(s.getHours()).padStart(2, '0')}${String(s.getMinutes()).padStart(2, '0')}${String(s.getSeconds()).padStart(2, '0')}.json`, yol = `${KLASOR()}/${ad}`;
+  const { error } = await app.db.c.storage.from('fotograflar').upload(yol, new Blob([JSON.stringify(veri)], { type: 'application/json' }), { contentType: 'application/json', upsert: false });
   if (error) throw error;
   await ayarYaz('oto_yedek_son', new Date().toISOString());
   const l = await yedekler();

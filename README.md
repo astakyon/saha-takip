@@ -32,6 +32,11 @@ Depoda **Settings → Pages → Build and deployment**:
    - iPhone/Safari: paylaş → **Ana Ekrana Ekle**
    - Simgeye uzun basınca **Ziyaret kaydet · Harita · Takvim · Projeler** kısayolları çıkar. APK dosyası ve Play Store için: [`docs/ANDROID.md`](docs/ANDROID.md)
 
+## Güncelleme notu (sürüm 138)
+
+- Düzeltme: hassas_degerler() kapsam (sorumlu / ekip) koşulunu yalnız iki sütunu da olan tablolara ekler; bayiler'de ekip_id olmadığı için “column t.ekip_id does not exist” hatası veriyordu (supabase/guncelleme-67-hassas-degerler.sql).
+- Otomatik / bulut yedeği: dosya adında saat de var (saha-yedek-YYYY-AA-GG-SSddss.json); aynı gün ikinci yedek üzerine yazma iznine takılmaz.
+
 ## Güncelleme notu (sürüm 137)
 
 - Kartvizit kırpma önizlemesi: “Kırp”tan sonra yazıların yönü okuma motoruyla hızlıca denetlenir (küçültülmüş görselde düz / ters / yan); kart yan ya da ters ise önizleme döndürülür. Kaydedilen fotoğraf önizlemedekiyle aynıdır; yön bulunduysa ya da elle döndürüldüyse okuma sırasında yeniden çevrilmez. Okuma motoru yoksa önizleme olduğu gibi kalır.

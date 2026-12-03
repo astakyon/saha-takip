@@ -471,7 +471,7 @@ const DB = () => {
 {
   const { p, c, hatalar } = await sayfa({ supabase: true, hazirla: new Function(`(${DB})(); const d = JSON.parse(localStorage.getItem('__DB')); const gun = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); const ts = new Date().toISOString();
     d.tahsilatlar = [{ id: 'th1', owner: 'u1', firma_id: 'f1', belge_no: 'F-1', tarih: gun(-130), vade: gun(-100), tutar: 1000, odenen: 200, odeme_tarihi: gun(-20), para_birimi: 'USD', tur: 'Fatura', created_at: ts, updated_at: ts },
-      { id: 'th2', owner: 'u1', firma_id: 'f2', belge_no: 'F-2', tarih: gun(-5), vade: gun(25), tutar: 50000, odenen: 0, para_birimi: 'TRY', tur: 'Fatura', created_at: ts, updated_at: ts },
+      { id: 'th2', owner: 'u1', firma_id: 'f2', belge_no: 'F-2', tarih: gun(0), vade: gun(25), tutar: 50000, odenen: 0, para_birimi: 'TRY', tur: 'Fatura', created_at: ts, updated_at: ts },
       { id: 'th3', owner: 'u1', firma_id: 'f1', belge_no: 'D-9', tarih: gun(-3), tutar: 300, para_birimi: 'USD', tur: 'Ödeme', created_at: ts, updated_at: ts }];
     d.ayarlar = [{ id: 'a1', owner: 'u1', anahtar: 'kur_elle', deger: { USD: 40, EUR: 45, tarih: gun(0) }, created_at: ts, updated_at: ts }];
     localStorage.setItem('__DB', JSON.stringify(d));`) });
